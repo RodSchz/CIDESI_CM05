@@ -20,7 +20,13 @@
 
 # CIDESI_CM05 para KLayout
 
-## KLayout (version 0.27 o más reciente)
+## Requisitos
+
+ * **KLayout 0.28.13 o más reciente.** El paquete se entrega por protocolo
+   Git desde GitHub, y el gestor de paquetes de KLayout lo soporta a partir
+   de esa versión. Está declarado en `grain.xml` como `api-version`.
+
+## Parámetros del proceso
 
  * LAMBDA = 2.5um
  * NUMERO DE METALES = 2
