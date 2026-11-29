@@ -15,7 +15,23 @@
  <menu-path/>
  <interpreter>ruby</interpreter>
  <dsl-interpreter-name/>
- <text># ============================================================================
+ <text>
+# CIDESI_CM05 - paquete de tecnologia de KLayout para el proceso CMOS
+# CIDESI_CM05 (lambda = 2.5 um, dos metales, un polisilicio).
+# Laboratorio Nacional de Micro y Nano Tecnologias (LNunT), CIDESI.
+#
+# Escrito en CIDESI. No deriva de MOSIS_SCMOS_for_KLayout.
+# Creado y modificado: 2026-09-02 a 2026-09-03.
+#
+# Copyright (C) 2025-2026 CIDESI - Centro de Ingenieria y Desarrollo
+# Industrial.
+#
+# Programa libre: puede redistribuirse y modificarse bajo los terminos de
+# la GNU General Public License VERSION 2, publicada por la Free Software
+# Foundation. Se distribuye SIN NINGUNA GARANTIA, ni siquiera la garantia
+# implicita de COMERCIABILIDAD o APTITUD PARA UN PROPOSITO PARTICULAR.
+# Vease el archivo LICENSE; la procedencia esta detallada en NOTICE.
+# ============================================================================
 #  CIDESI_CM05 - Codigo comun para los scripts EXT / LVS / PEX
 #  Escritor SPICE compatible con LTspice
 #  LNunT / CIDESI
