@@ -30,3 +30,19 @@
 
  * LAMBDA = 2.5um
  * NUMERO DE METALES = 2
+
+## Estado
+
+**Versión 0.9.1, preliminar.** Antes de usar el paquete conviene leer el
+`README.md` y el `CHANGELOG.md` de la raíz del repositorio, y la guía
+`doc/readme.html`.
+
+> **La biblioteca `tech/CIDESI_CM05/libraries/CM05_celdas.gds` está pendiente de regenerarse.**
+> Es de agosto de 2026, anterior a la revisión 2 del contrato de fila: sus
+> celdas tienen los rieles retranqueados 7.5 µm por lado, así que al colocarlas
+> en fila **la alimentación no se conecta por abutment**. Trátalas como
+> referencia de estilo, no como biblioteca de producción.
+
+Otras limitaciones conocidas: solo existe el corner `tt`, no hay modelo de
+Monte Carlo, y ningún parámetro está medido en silicio. La lista completa está
+en el `README.md` de la raíz.
