@@ -138,7 +138,7 @@
         <li><a href="#terminologia">3) Terminología clave</a></li>
         <li><a href="#flujo">4) Flujo de diseño a fabricación</a></li>
         <li><a href="#capas">5) Mapa de capas (archivo proporcionado)</a></li>
-        <li><a href="#reglas">6) Reglas de diseño (plantilla)</a></li>
+        <li><a href="#reglas">6) Reglas geométricas (λ = 2.5 µm)</a></li>
         <li><a href="#dispositivos">7) Dispositivos y celdas esperadas</a></li>
         <li><a href="#drc-lvs">8) Checklist DRC/LVS/PEX</a></li>
         <li><a href="#entregables">9) Entregables MPW</a></li>
@@ -167,7 +167,7 @@
           <ul>
             <li>Proceso CMOS con pozo N, región activa, compuerta de polisilicio y dos niveles de de interconexión.</li>
             <li>Soporta rutas de diseño analógico.</li>
-            <li>Soporta para ruta de diseño digital en desarrollo.</li>
+            <li>Soporta ruta de diseño digital: biblioteca de 17 celdas estándar con contrato de fila congelado (altura 222.5&nbsp;µm, sitio 2.5&nbsp;µm).</li>
             <li>Preparado para flujo de capacitación y prototipado MPW.</li>
           </ul>
         </div>
@@ -192,11 +192,19 @@
         </div>
         <div class="card">
           <div class="t">Capas de resistor dedicadas</div>
-          <div class="v">No</div>
+          <div class="v">Sí</div>
         </div>
         <div class="card">
           <div class="t">Capas de capacitor dedicadas</div>
-          <div class="v">No</div>
+          <div class="v">Sí</div>
+        </div>
+        <div class="card">
+          <div class="t">Esquinas de proceso</div>
+          <div class="v">solo tt</div>
+        </div>
+        <div class="card">
+          <div class="t">Celdas estándar</div>
+          <div class="v">17</div>
         </div>
       </div>
     </section>
@@ -300,6 +308,7 @@
           </tr>
         </thead>
         <tbody>
+          <tr><td>Resistor</td><td>HiRes.drawing</td><td class="mono">34/0</td><td><b>Obligatoria.</b> Marca el poly como resistor intencional; el LVS extrae el cuerpo como <span class="mono">ResBody &amp; HiRes</span>. Sin ella no hay dispositivo.</td></tr>
           <tr><td>Resistor</td><td>ResBody.drawing</td><td class="mono">70/0</td><td>Cuerpo resistivo.</td></tr>
           <tr><td>Resistor</td><td>ResTerm.drawing</td><td class="mono">70/1</td><td>Terminales.</td></tr>
           <tr><td>Resistor</td><td>Res.text</td><td class="mono">70/2</td><td>Etiqueta/valor.</td></tr>
@@ -349,39 +358,132 @@
     </section>
 
     <section id="reglas">
-      <h2>6) Reglas de diseño mínimas </h2>
+      <h2>6) Reglas geométricas (λ = 2.5 µm)</h2>
+      <div class="warn">
+        <b>Corrección respecto a versiones anteriores de esta guía.</b>
+        Hasta noviembre de 2026 esta tabla listaba los valores de la opción
+        SCMOS <b>no-SUBM</b> (Nwell 22.5, Poly 5, contacto 5 y metal 5&nbsp;µm),
+        mientras el deck de DRC —que es lo que realmente se verifica— usa
+        <b>SUBM</b> (45, 7.5, 7.5 y 7.5&nbsp;µm). Seis de los trece valores
+        publicados eran más permisivos que la regla vigente, así que quien
+        diseñaba leyendo esta guía producía layouts que fallan DRC. Los valores
+        de abajo son los del <b>Manual de referencia CIDESI_CM05 v1</b> y
+        coinciden con el deck.
+      </div>
       <p>
-        Esta tabla se deja en formato editable para incorporar los valores oficiales de CM05
-        (ancho/espaciado/encierro/solape/extensión) cuando estén consolidados.
+        Fuente única de verdad: el deck <span class="mono">drc/drc.lydrc</span>,
+        configurado con <span class="mono">LAMBDA = 2.5</span>,
+        <span class="mono">SUBM = true</span>,
+        <span class="mono">DEEP = false</span> y
+        <span class="mono">NBR_OF_METALS = 2</span>.
       </p>
       <table>
         <thead>
           <tr>
             <th>Regla</th>
-            <th>Valor</th>
-            <th>Unidad</th>
-            <th>Aplica a</th>
-            <th>Comentario</th>
+            <th>Descripción</th>
+            <th>λ</th>
+            <th>µm</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>1.2 Nwell spacing & enclosure</td><td>22.5</td><td>µm</td><td>Wells</td><td>Aislamiento y latch-up</td></tr>
-          <tr><td>2.1 Min width active</td><td>7.5</td><td>µm</td><td>Active</td><td>Geometría mínima de difusión</td></tr>
-          <tr><td>2.2 Min spacing active-active</td><td>7.5</td><td>µm</td><td>Active</td><td>Separación mínima</td></tr>
-          <tr><td>3.1 Min width poly</td><td>5.0</td><td>µm</td><td>Poly</td><td>Compuerta y trazos poly</td></tr>
-          <tr><td>3.2 Min spacing poly</td><td>5.0</td><td>µm</td><td>Poly</td><td>Separación mínima</td></tr>
-          <tr><td>3.2a Poly over active (gate extension)</td><td>5.0</td><td>µm</td><td>Poly/Active</td><td>Extensión sobre active</td></tr>
-          <tr><td>5.1 Contact size</td><td>5.0</td><td>µm</td><td>Contact</td><td>Tamaño de contacto exacto</td></tr>
-          <tr><td>5.3 Contact space</td><td>5.0</td><td>µm</td><td>Contact</td><td>Espacio entre contactos</td></tr>
-          <tr><td>5.2/6.2 Contact enclosure by poly/active</td><td>2.5</td><td>µm</td><td>Contact/Active/Poly</td><td>Encierro por poly o active</td></tr>
-          <tr><td>7.3 Contact enclosure by M1</td><td>2.5</td><td>µm</td><td>Contact/M1</td><td>Encierro por metal1</td></tr>
-          <tr><td>7.1 Min width metal (M1...M2)</td><td>7.5</td><td>µm</td><td>Metales</td><td>Por nivel</td></tr>
-          <tr><td>7.2 Min spacing metal (M1...M2)</td><td>5.0</td><td>µm</td><td>Metales</td><td>Por nivel</td></tr>
-          <tr><td>8.3 Via enclosure by upper/lower metal</td><td>2.5</td><td>µm</td><td>Vías</td><td>Por transición</td></tr>
+          <tr><td><span class="mono">1.1</span></td><td>Ancho mínimo de Nwell</td><td>12</td><td>30</td></tr>
+          <tr><td><span class="mono">1.2</span></td><td>Espaciado mínimo Nwell–Nwell <span class="tag">corregida</span></td><td>18</td><td>45</td></tr>
+          <tr><td><span class="mono">2.1</span></td><td>Ancho mínimo de Active</td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">2.2</span></td><td>Espaciado mínimo Active–Active</td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">2.3</span></td><td>Nwell encierra fuente/drenaje P+</td><td>6</td><td>15</td></tr>
+          <tr><td><span class="mono">2.4</span></td><td>Nwell encierra contacto de pozo N+</td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">2.5</span></td><td>Espaciado N+ a P+ (si no están unidas)</td><td>4</td><td>10</td></tr>
+          <tr><td><span class="mono">3.1</span></td><td>Ancho mínimo de Poly (L mínima)</td><td>2</td><td>5</td></tr>
+          <tr><td><span class="mono">3.2</span></td><td>Espaciado mínimo Poly–Poly <span class="tag">corregida</span></td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">3.2a</span></td><td>Espaciado mínimo entre compuertas sobre Active <span class="tag">corregida</span></td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">3.3</span></td><td>Extensión de Poly más allá de Active (endcap)</td><td>2</td><td>5</td></tr>
+          <tr><td><span class="mono">3.4</span></td><td>Extensión de Active más allá de la compuerta</td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">3.5</span></td><td>Poly de campo a Active <span class="tag">ver aviso</span></td><td>1</td><td>2.5</td></tr>
+          <tr><td><span class="mono">4.1</span></td><td>Select más allá de la compuerta (fuente/drenaje)</td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">4.2</span></td><td>Select encierra Active</td><td>2</td><td>5</td></tr>
+          <tr><td><span class="mono">4.3</span></td><td>Select encierra contacto</td><td>1</td><td>2.5</td></tr>
+          <tr><td><span class="mono">4.4</span></td><td>Ancho y espaciado mínimos de Select; Nselect y Pselect no se traslapan</td><td>2</td><td>5</td></tr>
+          <tr><td><span class="mono">5.1 / 6.1</span></td><td>Tamaño exacto de contacto (cuadrado)</td><td>2×2</td><td>5×5</td></tr>
+          <tr><td><span class="mono">5.2b / 6.2b</span></td><td>Poly o Active encierra contacto <span class="tag">corregida</span></td><td>1</td><td>2.5</td></tr>
+          <tr><td><span class="mono">5.3</span></td><td>Espaciado contacto–contacto <span class="tag">corregida</span></td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">5.4</span></td><td>Contacto a difusión hacia la compuerta</td><td>2</td><td>5</td></tr>
+          <tr><td><span class="mono">5.5b</span></td><td>Contacto de Poly a otro Poly</td><td>5</td><td>12.5</td></tr>
+          <tr><td><span class="mono">5.6b</span></td><td>Contacto de Poly a Active</td><td>2</td><td>5</td></tr>
+          <tr><td><span class="mono">6.5b</span></td><td>Contacto de Active a otra Active</td><td>5</td><td>12.5</td></tr>
+          <tr><td><span class="mono">6.6b</span></td><td>Contacto de Active a Poly</td><td>2</td><td>5</td></tr>
+          <tr><td><span class="mono">6.7b</span></td><td>Contacto de Active a contacto de Poly</td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">—</span></td><td>Contacto sobre la compuerta</td><td>—</td><td>Prohibido</td></tr>
+          <tr><td><span class="mono">7.1</span></td><td>Ancho mínimo de Metal1</td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">7.2</span></td><td>Espaciado mínimo Metal1 <span class="tag">corregida</span></td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">7.3</span></td><td>Metal1 encierra contacto</td><td>1</td><td>2.5</td></tr>
+          <tr><td><span class="mono">7.4</span></td><td>Espaciado de Metal1 si una línea mide &gt; 25 µm de ancho</td><td>6</td><td>15</td></tr>
+          <tr><td><span class="mono">8.1</span></td><td>Tamaño exacto de Via (cuadrada)</td><td>2×2</td><td>5×5</td></tr>
+          <tr><td><span class="mono">8.2</span></td><td>Espaciado Via–Via</td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">8.3 / 9.3</span></td><td>Metal1 y Metal2 encierran Via</td><td>1</td><td>2.5</td></tr>
+          <tr><td><span class="mono">8.4</span></td><td>Via a contacto</td><td>2</td><td>5</td></tr>
+          <tr><td><span class="mono">8.5</span></td><td>Via a bordes de Poly o Active (no puede quedar encima)</td><td>2</td><td>5</td></tr>
+          <tr><td><span class="mono">—</span></td><td>Al menos dos Vias por conexión</td><td>—</td><td>Advertencia</td></tr>
+          <tr><td><span class="mono">9.1</span></td><td>Ancho mínimo de Metal2</td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">9.2</span></td><td>Espaciado mínimo Metal2</td><td>3</td><td>7.5</td></tr>
+          <tr><td><span class="mono">9.4</span></td><td>Espaciado de Metal2 si una línea mide &gt; 25 µm de ancho</td><td>6</td><td>15</td></tr>
         </tbody>
       </table>
+
+      <h3>Relación con el proceso</h3>
+      <ul>
+        <li><b>Regla 8.5 (vía sobre escalón)</b> es real en CM05 porque el proceso
+            <b>no tiene planarización</b>: una vía sobre el escalón de Poly o del
+            LOCOS queda sobre un relieve de ~0.5–0.9&nbsp;µm y se adelgaza o se
+            abre. Es la regla que más violan las celdas portadas de otros procesos.</li>
+        <li><b>Reglas 3.3 y 4.1:</b> con la difusión lateral simulada (~0.2&nbsp;µm
+            bajo la compuerta) y la pérdida lateral del grabado húmedo de aluminio,
+            los 5 y 7.5&nbsp;µm dan margen amplio; no hace falta endurecerlas.</li>
+        <li><b>Regla 2.3:</b> los 15&nbsp;µm del borde del pozo a la difusión P+
+            cubren la difusión lateral del pozo (~1&nbsp;µm) y el agotamiento de la
+            unión pozo–sustrato.</li>
+        <li><b>Contactos de Poly:</b> atraviesan tapa + PMD (~0.6&nbsp;µm) contra
+            ~0.2&nbsp;µm sobre difusión, así que en fabricación conviene verificar
+            que ambos abran con el mismo grabado.</li>
+      </ul>
+
+      <h3>Lo que el deck NO verifica</h3>
+      <div class="warn">
+        Estos huecos están documentados en el Manual de referencia v1, sección 3.4.
+        Hay que respetarlos a mano: un DRC limpio no los cubre.
+      </div>
+      <ul>
+        <li><b>Distancia del NMOS al pozo.</b> Las reglas
+            <span class="mono">2.3 PW_enc_NP</span> y
+            <span class="mono">2.4 PW_enc_PP</span> se evalúan contra
+            <span class="mono">PW = input(41,0)</span>, el pozo P, que
+            <b>CM05 no dibuja</b>. Esas dos comprobaciones nunca se disparan.
+            Mantener al menos <b>15&nbsp;µm (6λ)</b> de la difusión N+ al Nwell y
+            <b>7.5&nbsp;µm (3λ)</b> de encierro en los contactos P+ de sustrato.</li>
+        <li><b>Regla 3.5.</b> El deck pasa el literal
+            <span class="mono">1</span> a la comprobación en vez de la constante
+            <span class="mono">R3_5</span>, así que <b>exige 1&nbsp;µm y reporta
+            2.5&nbsp;µm en el mensaje</b>. Diseñar con <b>2.5&nbsp;µm (1λ)</b>.</li>
+        <li><b>Latch-up.</b> No hay regla de distancia máxima a los contactos de
+            pozo y de sustrato. Se recomienda un contacto cada ~50&nbsp;µm en las
+            filas de celdas, y anillos de guarda alrededor de los bloques analógicos.</li>
+        <li><b>Pads y pasivación.</b> El deck no tiene reglas para
+            <span class="mono">Glass (52/0)</span>; usar las del padframe del PDK.</li>
+        <li><b>Pérdida lateral del grabado de aluminio.</b> El grabado es húmedo y
+            quita ~0.29&nbsp;µm por lado, y el deck no lo compensa. Una línea de
+            Metal1 dibujada al mínimo de 7.5&nbsp;µm llega a silicio con ~6.9&nbsp;µm.</li>
+      </ul>
+
+      <h3>Cómo correr el DRC</h3>
+      <p>En lote, desde la línea de comandos:</p>
+      <pre class="mono">klayout -b -r drc/drc.lydrc -rd input=mi_layout.gds -rd output=reporte.lyrdb</pre>
       <div class="note">
-        Recomendación: Utilizar extensión de polisilicio sobre active de 5.0µm.
+        La variable del reporte se llama <span class="mono">output</span>. Con
+        otro nombre el deck no la lee y escribe
+        <span class="mono">CIDESI_CMOS_DRC.lyrdb</span> junto al archivo de
+        entrada. Con <span class="mono">-rd topcell=</span> se elige la celda:
+        el deck <b>requiere una sola celda top</b>, así que sobre un archivo con
+        varias —como la biblioteca de celdas— hay que indicarla.
       </div>
     </section>
 
