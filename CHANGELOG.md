@@ -5,6 +5,40 @@ Las versiones corresponden a los tags `vX.Y` del repositorio.
 
 ---
 
+## 0.9.2 — 29 de noviembre de 2026
+
+Corrige la tarjeta que el gestor de paquetes de KLayout muestra antes de
+instalar.
+
+- **El `<screenshot>` de `grain.xml` traía los modelos preliminares** que la
+  auditoría descartó, y es lo primero que ve quien abre el paquete:
+
+  | Mostraba | Valor vigente |
+  |---|---|
+  | `R_SM1` Metal 1 = 0.05 Ω/□ | **0.11 Ω/□** |
+  | `K'n` = 34.17 µA/V² | **82 µA/V²** |
+  | `K'p` = 16.16 µA/V² | **16 µA/V²** |
+  | `V_thn` = 0.58 V | **+0.95 V** |
+  | `V_thp` = −0.98 V | **−1.78 V** |
+
+  Con `K'n/K'p` = 2.11 en vez de 5.19, que es la razón imposible con un solo
+  óxido de compuerta.
+- Además rotulaba **dos renglones como "Metal 2"**, uno de ellos el poly, y
+  daba `C_M1M2` en fF sin área.
+- La tabla pasa a **las 31 especificaciones de la Tabla 1 del Manual de
+  referencia CIDESI_CM05**, con la columna de procedencia de cada valor. El
+  diagrama del corte transversal se conserva sin cambio.
+- Las cinco capacitancias del manual se cruzaron contra lo que calcula
+  `CM05_process.lym`: cuatro coinciden exactamente. `C_M1M2` no, así que se
+  publica el valor del PDK, **0.023 fF/µm²** con IMD de 1.5 µm; los
+  0.12 fF/µm² que el manual marca como "valor previo" implicarían un IMD de
+  0.29 µm. **Queda por resolver cuál es el correcto.**
+- **`grain.xml` baja de 482 a 200 KB**: la imagen estaba guardada en RGB y
+  ahora va en paleta de 256 colores, que para texto y dibujo plano no pierde
+  nada visible.
+
+---
+
 ## 0.9.1 — 28 de noviembre de 2026
 
 Primera versión que se publica en el índice de paquetes de KLayout.

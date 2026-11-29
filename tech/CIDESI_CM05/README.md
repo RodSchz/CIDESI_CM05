@@ -33,7 +33,7 @@
 
 ## Estado
 
-**Versión 0.9.1, preliminar.** Antes de usar el paquete conviene leer el
+**Versión 0.9.2, preliminar.** Antes de usar el paquete conviene leer el
 `README.md` y el `CHANGELOG.md` de la raíz del repositorio, y la guía
 `doc/readme.html`.
 

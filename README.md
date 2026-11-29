@@ -9,7 +9,7 @@ Ingeniería y Desarrollo Industrial (**CIDESI**), Querétaro, México.
 Pensado para el esquema de oblea multiproyecto (MPW) y para capacitación en
 diseño de circuitos integrados.
 
-**Versión 0.9.1** · Licencia **GPL-2.0** (ver `LICENSE` y `NOTICE`)
+**Versión 0.9.2** · Licencia **GPL-2.0** (ver `LICENSE` y `NOTICE`)
 
 ---
 
