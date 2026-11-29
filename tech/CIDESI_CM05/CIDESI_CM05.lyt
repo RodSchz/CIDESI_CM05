@@ -1,4 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  CIDESI_CM05 - paquete de tecnologia de KLayout para el proceso CMOS
+  CIDESI_CM05 (lambda = 2.5 um, dos metales, un polisilicio).
+  Laboratorio Nacional de Micro y Nano Tecnologias (LNunT), CIDESI.
+
+  ESTE ARCHIVO DERIVA del proyecto MOSIS_SCMOS_for_KLayout,
+    https://github.com/laurentc2/MOSIS_SCMOS_for_KLayout
+  licenciado bajo GPL-2.0.
+  Modificado en CIDESI para el proceso CIDESI_CM05: 2025-11-10 a 2026-02-15.
+
+  Copyright (C) 2025-2026 CIDESI - Centro de Ingenieria y Desarrollo
+  Industrial.
+
+  Programa libre: puede redistribuirse y modificarse bajo los terminos de
+  la GNU General Public License VERSION 2, publicada por la Free Software
+  Foundation. Se distribuye SIN NINGUNA GARANTIA, ni siquiera la garantia
+  implicita de COMERCIABILIDAD o APTITUD PARA UN PROPOSITO PARTICULAR.
+  Vease el archivo LICENSE; la procedencia esta detallada en NOTICE.
+-->
 <technology>
  <name>CIDESI_CM05</name>
  <description>Proceso escalable CMOS de CIDESI (basado en reglas lambda)</description>

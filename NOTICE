@@ -1,0 +1,121 @@
+# NOTICE — procedencia y licencia de CIDESI_CM05
+
+Paquete de tecnología de KLayout para el proceso CMOS **CIDESI_CM05**
+(λ = 2.5 µm, dos metales, un polisilicio).
+Laboratorio Nacional de Micro y Nano Tecnologías (LNunT), CIDESI.
+
+**Licencia de todo el paquete: GNU General Public License, versión 2.**
+El texto completo está en `LICENSE`.
+
+---
+
+## De dónde viene este paquete
+
+CIDESI_CM05 **no se escribió de cero**. Su esqueleto se tomó del proyecto
+
+> **MOSIS_SCMOS_for_KLayout**
+> https://github.com/laurentc2/MOSIS_SCMOS_for_KLayout
+> Licencia: GPL-2.0
+
+cuyos archivos entraron a este repositorio en el commit inicial `e7cf8f0`
+del 10 de noviembre de 2025. Ese proyecto implementa en KLayout el juego de
+reglas escalables **MOSIS SCMOS**, con λ, `SUBM`, `DEEP` y número de metales
+como parámetros; de ahí viene la estructura del deck de DRC, con sus 170
+reglas en 30 familias, y la numeración `R1_1`, `R2_1`, `R3_1`…
+
+La adaptación a CIDESI_CM05 fijó λ = 2.5 µm y dos metales, reemplazó los
+modelos y el apilamiento por los del Manual de referencia CIDESI_CM05 v1,
+y agregó las PCells, los parámetros de proceso, la extracción EXT/LVS/PEX
+y la biblioteca de celdas.
+
+### Por qué GPL versión 2 y no 3
+
+El proyecto original declara GPL-2.0 **sin** la cláusula de "or any later
+version", así que esta obra derivada no puede relicenciarse a GPLv3.
+Hasta noviembre de 2026 `grain.xml` declaraba GPLv3 por error; la licencia
+que aplica y que siempre aplicó es la versión 2.
+
+---
+
+## Archivos que derivan de MOSIS_SCMOS_for_KLayout
+
+La cláusula 2(a) de la GPL-2.0 obliga a declarar qué archivos se
+modificaron y cuándo. Las fechas salen del historial de git, que es el
+registro autoritativo:
+
+| Archivo | Primer cambio | Último cambio |
+|---|---|---|
+| `grain.xml` | 2025-11-10 | 2026-09-03 |
+| `doc/readme.html` | 2025-11-10 | 2026-08-24 |
+| `tech/CIDESI_CM05/CIDESI_CM05.lyp` | 2025-11-10 | 2026-08-24 |
+| `tech/CIDESI_CM05/CIDESI_CM05.lyt` | 2025-11-10 | 2026-02-15 |
+| `tech/CIDESI_CM05/LICENSE` | 2025-11-10 | 2025-11-10 |
+| `tech/CIDESI_CM05/README.md` | 2025-11-10 | 2025-11-20 |
+| `tech/CIDESI_CM05/d25/d25.lyd25` | 2025-11-10 | 2026-08-24 |
+| `tech/CIDESI_CM05/drc/drc.lydrc` | 2025-11-10 | 2026-08-24 |
+| `tech/CIDESI_CM05/lvs/EXT.lylvs` | 2025-11-10 | 2026-09-03 |
+| `tech/CIDESI_CM05/lvs/LVS.lylvs` | 2025-11-10 | 2026-09-03 |
+| `tech/CIDESI_CM05/lvs/PEX.lylvs` | 2025-11-10 | 2026-09-03 |
+| `tech/CIDESI_CM05/xsection/CIDESI_CM05.xs` | 2025-11-10 | 2026-11-25 |
+
+Notas sobre esta tabla:
+
+- **`tech/CIDESI_CM05/drc/drc.lydrc`** es el archivo que llegó como
+  `drc_SCMOS.lydrc`; solo cambió de nombre.
+- **`tech/CIDESI_CM05/lvs/EXT.lylvs`, `LVS.lylvs` y `PEX.lylvs`** derivan del
+  `lvs/lvs.lylvs` original, del que conservan entre 73 % y 77 % de sus
+  líneas.
+- **`tech/CIDESI_CM05/LICENSE`** es el texto de la licencia tal como se
+  recibió y **no se modifica**: el propio documento lo prohíbe. Por eso es el
+  único archivo derivado sin encabezado de atribución.
+- **`tech/CIDESI_CM05/README.md`** conserva la ruta y la función del original,
+  pero su contenido se reescribió por completo.
+
+---
+
+## Archivos escritos en CIDESI
+
+No derivan del proyecto original. Se distribuyen bajo la misma GPL-2.0 para
+que el paquete entero tenga una sola licencia.
+
+| Archivo | Creado | Último cambio |
+|---|---|---|
+| `.gitattributes` | 2026-08-24 | 2026-08-24 |
+| `tech/CIDESI_CM05/libraries/CM05_celdas.gds` | 2025-11-20 | 2026-08-24 |
+| `tech/CIDESI_CM05/macros/CM05_LVS_common.lym` | 2026-09-02 | 2026-09-03 |
+| `tech/CIDESI_CM05/macros/CM05_PCells.lym` | 2026-08-24 | 2026-08-24 |
+| `tech/CIDESI_CM05/macros/CM05_process.lym` | 2026-09-03 | 2026-11-25 |
+| `tech/CIDESI_CM05/macros/CM05_report.lym` | 2026-09-03 | 2026-09-03 |
+| `tech/CIDESI_CM05/macros/Resistor.lym` | 2025-11-20 | 2026-08-24 |
+| `tech/CIDESI_CM05/models/CM05_models.lib` | 2025-11-20 | 2026-11-24 |
+
+**`tech/CIDESI_CM05/libraries/CM05_celdas.gds` es binario** y no admite
+encabezado de texto, así que su atribución es únicamente esta entrada.
+Es un artefacto generado a partir del repositorio de celdas
+`RodSchz/CM05_CELLS`.
+
+---
+
+## Sobre los scripts de Ruby y la licencia de KLayout
+
+KLayout se publica bajo GPL versión 2 o posterior. Su autor sostiene que los
+scripts escritos en Ruby o Python **no constituyen obra derivada** de
+KLayout, y pide que quien no elija GPL lo declare explícitamente
+(https://www.klayout.de/license.html).
+
+Eso significa que la GPL-2.0 de este paquete **no viene de usar la API de
+KLayout**, sino de la licencia del proyecto del que se tomó el esqueleto.
+
+---
+
+## Copyright
+
+```
+Copyright (C) 2025-2026 CIDESI - Centro de Ingenieria y Desarrollo Industrial
+Partes derivadas: Copyright (C) del autor de MOSIS_SCMOS_for_KLayout
+```
+
+Este programa se distribuye con la esperanza de ser útil, pero **SIN NINGUNA
+GARANTÍA**, ni siquiera la garantía implícita de COMERCIABILIDAD o APTITUD
+PARA UN PROPÓSITO PARTICULAR. Véase la GNU General Public License versión 2
+para más detalles.
