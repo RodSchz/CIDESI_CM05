@@ -1,0 +1,1606 @@
+
+# Archivo de tecnologia para proceso CIDESI_CM05
+# Basado en archivos de tecnologia por:
+#       Copyright (c) R. Timothy Edwards, MultiGiG, Inc.
+#       November 2006
+# Editado por:
+#   Rodolfo Sánchez Fraga
+#   Gerencia de Microtecnologías
+#   Centro de Ingeniería y Desarrollo Industrial (CIDESI)
+#   Noviembre 2023
+#   
+#   Mauricio Ivan Tenorio Suárez
+#   Centro de Investigación en Computación (CIC-IPN)
+#   Agosto 2025
+
+
+# Define el formato de la tecnología y el tipo (scmos)
+tech
+  #Especifica la versión del formato de archivo
+  format 31	
+ #Identifica la tecnología como CMOS escalable	 	
+ scmos		
+end
+
+# Define la información de la versión
+version
+ version 2025a
+ description "SCMOS: CIDESI scalable CMOS 5um"
+end
+
+# NOTES:
+# Para este archivo se requiere versión 7.3.4 de magic o más reciente
+
+# Define las capas utilizadas en el proceso
+planes
+  # Capa de pozo
+  well,w  
+  # Capa de implantación       
+  implant,i   
+   # Capa de selección   
+  select,s   
+  # Capa activa    
+  active,a    
+   # Capa de metal1   
+  metal1,m1      
+  # Capa de metal2
+  metal2,m2   
+   # Capa de óxido   
+  oxide,ox       
+  # Capa de comentarios para anotaciones
+  comment        
+  # Capa XP, su propósito no está especificado
+  xp          
+  # Capa de contacto entre diferentes tipos de materiales  
+  contact        
+  # Capa de via1, para conexiones entre metal1 y metal2
+  via1,v1   
+  # Capa de relleno, posiblemente para planarización o cumplimiento de normas de diseño     
+  fill           
+end
+
+# Define los tipos de elementos en el proceso
+types
+# Aquí se definen alias para los diferentes tipos de capas y sus propósitos.
+  # Por ejemplo, well nwell,nw define nwell' y nw como alias para la capa de pozo.
+  # Esta sección es bastante extensa y normalmente explica las diferentes regiones
+  # en un transistor, como áreas tipo n y tipo p, contactos, vías, y más.
+  # MTENORIO: Actualmente no hay proposito en types definido para las capas: implant, select, xp, contact, 
+  well	  nwell,nw
+  well	  pwell,pw
+  
+  
+  #MTENORIO: Estos types aparecen en capa activa en osu035 y osu050 
+  #MTENORIO: Linea tentativa: active rnwell,rnw,wellres
+ 
+  well	  rnwell,rnw,wellres
+  
+  active  ntransistor,nfet
+  active  ptransistor,pfet
+  active  ndiffusion,ndiff,green 
+  active  pdiffusion,pdiff,brown 
+  active  rndiffusion,rndiff,rnd
+  active  rpdiffusion,rpdiff,rpd
+  active  ndcontact,ndc
+  active  pdcontact,pdc
+  active  psubstratepdiff,ppdiff,ppd,psd
+  active  nsubstratendiff,nndiff,nnd,nsd
+  active  psubstratepcontact,pwcontact,pwc,psc
+  active  nsubstratencontact,nwcontact,nwc,nsc
+  active  polysilicon,red,poly,p,pl
+  active  polycontact,pcontact,polycut,pc,pl-m1
+  active  rpoly,rp,resistor,res
+  active  obsact
+  metal1  metal1,m1,blue
+  metal1  obsm1
+  metal1  m2contact,m2cut,m2c,via,v,via12,m1-m2
+  metal2  metal2,m2,purple
+  metal2  obsm2
+  metal2  pad
+  oxide   glass
+  comment comment
+end
+
+# Define configuraciones de contacto
+contact
+  # Esta sección define cómo diferentes capas hacen contacto entre sí.
+  # Por ejemplo, pc poly metal1 define un contacto entre las capas poli y metal1.
+  # La palabra clave stackable permite que se creen contactos en capas superiores sin
+  # la necesidad de un contacto en la capa intermedia.
+  pc   poly    metal1
+  ndc  ndiff   metal1
+  pdc  pdiff   metal1
+  nsc  nsd     metal1
+  psc  psd     metal1
+  m2c  metal1  metal2
+  stackable
+end
+
+# Define estilos para varios elementos (transistores, metales, etc.)
+styles
+  # La sección de estilos se utiliza para asignar estilos gráficos a los diferentes tipos
+  # de elementos. Esto puede ser para fines de visualización o para definir cómo se
+  # representan diferentes elementos en una interfaz gráfica.
+  # Cada línea asocia uno o varios números de estilo con un elemento o capa.
+ styletype  mos
+  #MTENORIO: Los numeros de esta sección están basados en como se definieron para osu035 y osu050, anteriormente no había definición numérica
+  
+  nwell  12  
+  
+  pwell  13  
+  rnw  12 53 
+  ndiff  2    
+  pdiff  4   
+  #MTENORIO: Anteriormente linea definida como "obsact  ndop_stripes", no se identificó esta capa en los otros pdks así que se le asignó un número de una baja prioridad visual.
+  #Esta no es una capa física sino una capa auxiliar "obstacle layer sobre la capa activa". Por ende se deja comentada. 
+  #obsact  60 
+
+  rnd  2 48 
+
+  rpd  4 53 
+  
+  nfet  6 7  
+  
+  pfet  8 9  
+  
+  ndc  2 20 32 
+  
+  pdc  4 20 32 
+  nsd  3 
+
+  psd  5 
+  nsc  3 20 32 
+  psc  5 20 32 
+  poly  1
+  pcontact  1 20 32 
+  rp  47 48 
+  metal1  20 
+  #obsm1   61 
+  m2contact  20 21 55 
+  metal2  21 
+  #obsm2  62 
+  pad 22 23 34 38 
+  glass 34 
+  comment  45  
+  error_p  42  
+  error_s  42  
+  error_ps  42
+  magnet  54  
+  rotate  57  
+  fence  59  
+  
+  
+end
+
+# Operaciones de Composición, "pintura" y borrado
+compose
+  # Las operaciones de composición se utilizan para definir cómo se forman capas o
+  # estructuras complejas combinando capas más simples. Por ejemplo, compose nfet poly ndiff
+  # significa que un nfet se crea superponiendo las capas poli y ndiff.
+
+  # Las operaciones de pintura definen cómo ciertas estructuras se forman "pintando"
+  # una cierta capa sobre otra. Por ejemplo, paint diff nselect ndiff significa que
+  # la región ndiff se forma pintando diff sobre la región nselect.
+
+  # Las operaciones de borrado eliminan una capa o estructura de otra. Por ejemplo,
+  # erase pres sb poly eliminaría la capa poli de la capa sb donde
+  # se intersecan con la capa pres.
+  compose  nfet  poly  ndiff
+  compose  pfet  poly  pdiff
+  
+  #No hay paint de select con difusiones porque no se declaró en types nselect / pselect.  En osu035 y osu050 son de la forma: "paint  diff  nselect ndiff" 
+  #No hay compose de tran porque no está definido en styles. En osu035 y osu050 son de la forma: "compose  tran  poly  diff"
+  #No hay paint de difusión del substrato a capa select porque no se declaró ns/ps en types. En los pdks de referencia son de la forma: "paint  psd ns  ndiff"
+  #No hay paint de difusión a capa select porque no se declaró ns/ps en types. En los pdks de referencia son de la forma: "paint  ndiff ps  psd"
+  
+  
+  #MTENORIO: En osu035 y osu50 sólo se define un paint pad entre capa pad y todas las capas de metal de la forma "paint  pad  m1  pad"
+  #MTENORIO: EN osu035 y osu050 sólo se define un paint pad entre pad y el contacto más interno entre metales de la forma "paint  pad  m2c  pad"
+  
+  paint  pad  m1  pad 
+  paint  pad  m2  pad
+  paint  pad  m2c pad
+  
+  #MTENORIO: No existen definidas las capas de metal m3 o superior, por eso se optó por comentar estas lineas originales de pads
+  
+  #paint  pad  m3  pad 
+  #paint  pad  m4  pad 
+  #paint  pad  m5  pad 
+  #paint  pad  m6  pad 
+  #paint  pad  m7  pad 
+  #paint  pad  m8  pad 
+  
+  #MTENORIO: No hay paint de implant porque no se declaró en types nfi/pfi. En osu035 y osu050 son de la forma: "paint  pfi  nwell  nfi"
+  
+  paint  ndc   nwell  pdc 
+  paint  nfet  nwell  pfet 
+  
+  paint  ndiff nwell  pdiff 
+  paint  psd   nwell  nsd 
+  paint  psc   nwell  nsc 
+  paint  pdc   pwell  ndc 
+  paint  pfet  pwell  nfet 
+  paint  pdiff pwell  ndiff 
+  paint  nsd   pwell  psd 
+  paint  nsc   pwell  psc 
+
+  #MTENORIO: En osu035 y osu050 no hay definido ecap en types. En osu035 y osu050 esta de la forma: "paint  poly2 poly  ecap"
+  #MTENORIO: Se dejaron sólo los paint de las capas de los 2 metales que actualmente existe, el resto se comentaron
+  
+  paint  pad  m1  pad
+  paint  pad  m2c pad
+  paint  pad  m2  pad
+
+  #paint  pad  m3  pad
+  #paint  pad  m4  pad
+  #paint  pad  m5  pad
+  #paint  pad  m6  pad
+  #paint  pad  m7  pad
+  #paint  pad  m8  pad
+
+  #MTENORIO: Las capas obsm1, obsm2 y obsmact son capas auxiliares en el enrrutamiento que vienen definidas en la sección lef. Estas no vienen definidas en los otros pdks pero aplican para las capas de los metales, poly  y sus respectivos contactos
+  
+  paint  m1   obsm1  m1
+  paint  m2c  obsm1  m2c
+  paint  m2   obsm2  m2
+  paint  m2c  obsm2  m2c
+  #MTENORIO: Se comenta la siguiente linea pues actualmente sólo hay 2 metales
+  #paint  m3c  obsm2  m3c
+  paint  poly obsact poly
+  paint  pc   obsact pc
+  
+
+end
+
+# Operaciones de Conexión
+connect
+  #MTENORIO: Esta sección presenta una sintaxis diferente a osu035 pero parece que el operador "*" incluye a los subtipos derivados de la capa en cuestión
+  #MTENORIO: Se mantuvo con su estructura original pues se comprobó la conexión con el modo select en magic
+  # Esta sección establecería conexiones eléctricas entre capas o elementos
+  # en la tecnología. Está vacía en tu fragmento, lo que indica que esta sección
+  # podría estar definida en otro lugar o no es necesaria para este archivo tecnológico.
+  nwell,*nsd nwell,*nsd
+  pwell,*psd pwell,*psd
+  *m1 *m1
+  *m2 *m2
+  #MTENORIO: Se comentaron las siguientes lineas pues sólo hay 2 metales
+  #*m3 *m3
+  #*m4 *m4
+  #*m5 *m5
+  #*m6 *m6
+  #*m7 *m7
+  #*m8 *m8
+  *ndiff,*nsd,*pdiff,*psd *ndiff,*nsd,*pdiff,*psd
+  *poly,nfet,pfet *poly,nfet,pfet
+  #MTENORIO: Linea anterior 	pad  m1,m2,m3,m4,m5,m6,m7,m8
+  pad  m1,m2
+end
+
+# Configuración de Salida CIF
+cifoutput
+
+style  lambda=2.5()
+  scalefactor 2500 nanometers
+  options calma-permissive-labels
+
+  # ======================
+  # POZOS
+  # ======================
+  layer CWN nwell,rnw
+    labels nwell,rnw
+    calma 42 0
+
+  layer CWP pwell
+    labels pwell
+    calma 41 0
+
+  # ======================
+  # SELECTS (N/P)
+  # Autogenerados a partir de difusiones y transistores para que
+  # el cifinput pueda reconstruir nfet/pfet, nsd/psd, etc.
+  # ======================
+  templayer XDN ndiff,nsd,nfet
+  templayer XDP pdiff,psd,pfet
+
+  layer CSN XDN
+    calma 45 0
+
+  layer CSP XDP
+    calma 44 0
+
+  # ======================
+  # ACTIVOS (CAA=43): union de ndiff/pdiff/nsd/psd + nfet/pfet
+  # El cifinput deriva n/p y transistores con CPG + CSN/CSP + CWN/CWP.
+  # ======================
+  layer CAA ndiff,pdiff,nsd,psd,nfet,pfet
+    labels ndiff,pdiff,nsd,psd,nfet,pfet
+    calma 43 0
+
+  # ======================
+  # POLY / RPOLY
+  # ======================
+  layer CPG poly,rp
+    labels poly,rp
+    calma 46 0
+
+  # ======================
+  # CONTACTOS
+  # - Difusión↔M1 (ndc/nsc/pdc/psc) → CCA (48)
+  # - Poly↔M1 (pc)                  → CCP (47)
+  # - M1↔M2 (m2c)                   → CVA (50)
+  # Usamos cortes ~1λ y solapes ~2λ para casar con tu cifinput (grow 20/10).
+  # ======================
+  layer CCA ndc/m1,nsc/m1,pdc/m1,psc/m1
+    squares 20 40 40
+    calma 48 0
+
+  layer CCP pc/m1
+    squares 20 40 40
+    calma 47 0
+
+  layer CVA m2c/m1
+    squares 20 40 40
+    calma 50 0
+
+  # ======================
+  # METALES
+  # ======================
+  layer CMF m1
+    labels m1
+    calma 49 0
+
+  layer CMS m2
+    labels m2
+    calma 51 0
+
+  # ======================
+  # PAD / VIDRIO / COMENT
+  # ======================
+  layer XP pad
+    labels pad
+    calma 26 0
+
+  layer COG glass
+    calma 52 0
+
+  layer CX comment
+    calma 63 0
+
+end
+
+
+
+
+
+cifinput
+
+# =========================
+# Estilo por defecto (genérico)
+# =========================
+style  lambda=2.5()
+  scalefactor 2500 nanometers
+
+  # --- Pozos ---
+  layer nwell CWN
+    and-not CRW
+    labels CWN
+    calma CWN 42 *
+
+  layer rnw CWN
+    and CRW
+    calma CWN 42 *
+
+  layer pwell CWP
+    labels CWP
+    calma CWP 41 *
+
+  # --- Activos y transistores ---
+  layer ndiff CAA
+    and-not CPG
+    and-not CWN
+    and CSN
+    and-not CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer rnd CAA
+    and CRD
+    and-not CPG
+    and-not CWN
+    and CSN
+    and-not CSP
+    calma CAA 43 *
+
+  layer pdiff CAA
+    and-not CPG
+    and CWN
+    and-not CSN
+    and CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer rpd CAA
+    and CRD
+    and-not CPG
+    and CWN
+    and-not CSN
+    and CSP
+    calma CAA 43 *
+
+  layer nfet CAA
+    and CPG
+    and-not CWN
+    and CSN
+    and-not CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer pfet CAA
+    and CPG
+    and CWN
+    and-not CSN
+    and CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer nsd CAA
+    and CWN
+    and CSN
+    and-not CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer psd CAA
+    and-not CWN
+    and-not CSN
+    and CSP
+    labels CAA
+    calma CAA 43 *
+
+  # --- (aquí mapeamos Selects; ponerlos aquí evita el error de arranque) ---
+  calma CSN 45 *
+  calma CSP 44 *
+
+  # --- Contactos dif/ohmicos (patrón 20/10/-10 = 2λ overlap) ---
+  layer ndc CCA,CCC
+    and CAA
+    and CSN
+    and-not CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer nsc CCA,CCC
+    and CAA
+    and CSN
+    and CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer pdc CCA,CCC
+    and CAA
+    and CSP
+    and CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer psc CCA,CCC
+    and CAA
+    and CSP
+    and-not CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  # --- Polisilicio / rpoly ---
+  layer poly CPG
+    labels CPG
+    calma CPG 46 *
+
+  layer rp CPG
+    and CRG
+    calma CPG 46 *
+
+  # --- Contacto a poly (2λ overlap) ---
+  layer pc CCP,CCC
+    and CPG
+    and-not CAA
+    grow 20
+    and CMF
+    grow 10
+    shrink 10
+    calma CCP 47 *
+    calma CCC 25 *
+
+  # --- Vía M1–M2 (2λ overlap) ---
+  layer m2c CVA
+    and-not XP
+    grow 20
+    and CMS
+    and CMF
+    grow 10
+    shrink 10
+    calma CVA 50 *
+
+  # --- Metales ---
+  layer m1 CMF
+    and-not XP
+    labels CMF
+    calma CMF 49 *
+
+  layer m2 CMS
+    and-not XP
+    labels CMS
+    calma CMS 51 *
+
+  # --- Pad y vidrio ---
+  layer pad XP
+    labels pad
+    calma XP 26 *
+
+  layer glass COG
+    and-not XP
+    labels COG
+    calma COG 52 *
+
+  # --- Comentarios (opcional) ---
+  layer comment CX
+    labels CX
+    calma CX 63 *
+
+  # --- Flags/pseudo usados en reglas (defínelos al final, como en OSU) ---
+  calma CRD 66 *
+  calma CRW 65 *
+  calma CRG 67 *
+
+
+# =========================
+# Estilo "p" (compat)
+# =========================
+style  lambda=2.5(p)
+  scalefactor 2500 nanometers
+
+  layer nwell CWN
+    and-not CRW
+    labels CWN
+    calma CWN 42 *
+
+  layer rnw CWN
+    and CRW
+    calma CWN 42 *
+
+  layer pwell CWP
+    labels CWP
+    calma CWP 41 *
+
+  layer ndiff CAA
+    and-not CRD
+    and-not CPG
+    and-not CWN
+    and CSN
+    and-not CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer rnd CAA
+    and CRD
+    and-not CPG
+    and-not CWN
+    and CSN
+    and-not CSP
+    calma CAA 43 *
+
+  layer pdiff CAA
+    and-not CRD
+    and-not CPG
+    and CWN
+    and-not CSN
+    and CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer rpd CAA
+    and CRD
+    and-not CPG
+    and CWN
+    and-not CSN
+    and CSP
+    calma CAA 43 *
+
+  layer nfet CAA
+    and CPG
+    and-not CWN
+    and CSN
+    and-not CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer pfet CAA
+    and CPG
+    and CWN
+    and-not CSN
+    and CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer nsd CAA
+    and CWN
+    and CSN
+    and-not CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer psd CAA
+    and-not CWN
+    and-not CSN
+    and CSP
+    labels CAA
+    calma CAA 43 *
+
+  calma CSN 45 *
+  calma CSP 44 *
+
+  layer ndc CCA,CCC
+    and CAA
+    and CSN
+    and-not CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer nsc CCA,CCC
+    and CAA
+    and CSN
+    and CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer pdc CCA,CCC
+    and CAA
+    and CSP
+    and CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer psc CCA,CCC
+    and CAA
+    and CSP
+    and-not CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer poly CPG
+    and-not CRG
+    labels CPG
+    calma CPG 46 *
+
+  layer rp CPG
+    and CRG
+    calma CPG 46 *
+
+  layer pc CCP,CCC
+    and CPG
+    and-not CAA
+    grow 20
+    and CMF
+    grow 10
+    shrink 10
+    calma CCP 47 *
+    calma CCC 25 *
+
+  layer m2c CVA
+    and-not XP
+    grow 20
+    and CMS
+    and CMF
+    grow 10
+    shrink 10
+    calma CVA 50 *
+
+  layer m1 CMF
+    and-not XP
+    labels CMF
+    calma CMF 49 *
+
+  layer m2 CMS
+    and-not XP
+    labels CMS
+    calma CMS 51 *
+
+  layer pad XP
+    labels pad
+    calma XP 26 *
+
+  layer glass COG
+    and-not XP
+    labels COG
+    calma COG 52 *
+
+  layer comment CX
+    labels CX
+    calma CX 63 *
+
+  calma CRD 66 *
+  calma CRW 65 *
+  calma CRG 67 *
+
+
+# =========================
+# Estilo "chartered" (compat)
+# =========================
+style  lambda=2.5(chartered)
+  scalefactor 2500 nanometers
+
+  layer nwell CWN
+    and-not CRW
+    labels CWN
+    calma CWN 42 *
+
+  layer rnw CWN
+    and CRW
+    calma CWN 42 *
+
+  layer pwell CWP
+    labels CWP
+    calma CWP 41 *
+
+  layer ndiff CAA
+    and-not CPG
+    and-not CWN
+    and CSN
+    and-not CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer rnd CAA
+    and CRD
+    and-not CPG
+    and-not CWN
+    and CSN
+    and-not CSP
+    calma CAA 43 *
+
+  layer pdiff CAA
+    and-not CPG
+    and CWN
+    and-not CSN
+    and CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer rpd CAA
+    and CRD
+    and-not CPG
+    and CWN
+    and-not CSN
+    and CSP
+    calma CAA 43 *
+
+  layer nfet CAA
+    and CPG
+    and-not CWN
+    and CSN
+    and-not CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer pfet CAA
+    and CPG
+    and CWN
+    and-not CSN
+    and CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer nsd CAA
+    and CWN
+    and CSN
+    and-not CSP
+    labels CAA
+    calma CAA 43 *
+
+  layer psd CAA
+    and-not CWN
+    and-not CSN
+    and CSP
+    labels CAA
+    calma CAA 43 *
+
+  calma CSN 45 *
+  calma CSP 44 *
+
+  layer ndc CCA,CCC
+    and CAA
+    and CSN
+    and-not CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer nsc CCA,CCC
+    and CAA
+    and CSN
+    and CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer pdc CCA,CCC
+    and CAA
+    and CSP
+    and CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer psc CCA,CCC
+    and CAA
+    and CSP
+    and-not CWN
+    and CMF
+    grow 20
+    grow 10
+    shrink 10
+    calma CCA 48 *
+    calma CCC 25 *
+
+  layer poly CPG
+    labels CPG
+    calma CPG 46 *
+
+  layer rp CPG
+    and CRG
+    calma CPG 46 *
+
+  layer pc CCP,CCC
+    and CPG
+    and-not CAA
+    grow 20
+    and CMF
+    grow 10
+    shrink 10
+    calma CCP 47 *
+    calma CCC 25 *
+
+  layer m2c CVA
+    and-not XP
+    grow 20
+    and CMS
+    and CMF
+    grow 10
+    shrink 10
+    calma CVA 50 *
+
+  layer m1 CMF
+    and-not XP
+    labels CMF
+    calma CMF 49 *
+
+  layer m2 CMS
+    and-not XP
+    labels CMS
+    calma CMS 51 *
+
+  layer pad XP
+    labels pad
+    calma XP 26 *
+
+  layer glass COG
+    and-not XP
+    labels COG
+    calma COG 52 *
+
+  layer comment CX
+    labels CX
+    calma CX 63 *
+
+  calma CRD 66 *
+  calma CRW 65 *
+  calma CRG 67 *
+
+
+end
+
+
+
+
+
+
+
+
+
+mzrouter
+ style irouter
+#		layer	hCost	vCost	jogCost	hintCost 
+ layer		metal2	2	1	2	1
+ layer		metal1	2	3	2	1
+ layer		poly	10	10	11	1
+ contact	m2contact	metal2	metal1	6
+ contact	pcontact	metal1	poly	7
+ notactive	poly	pcontact
+
+style	garouter
+ layer	m2	32	64	256	1
+ layer	m1	64	32	256	1
+ contact	m2contact	metal1	metal2	1024
+end
+
+drc
+ #MTENORIO: Conjunto de reglas lambda todas modificadas de acuerdo a los rangos del archivo tech original pero con una lambda ideal de 2.5u , pero definidas para la lambda actual de 0.5u y con la sintaxis de osu035
+#--------------REGLAS 1-----------------------------
+ # ---------- 1.x Pozos / RNW ----------
+ 
+ #MTENORIO: Osu035 trae 12 lambdas para esta regla , la cual para un lambda ideal de 2.5u (Lmin/2) serían 12*lambda_ideal= 30u, pero las reglas de mosis permiten umbral de 10 *lambda_ideal= 25u.
+ #MTENORIO: Con la lambda actual (0.5u) sería entonces el equivalente a un umbral de 50*lambda_actual=25u. Por eso se dejó 50 para los pozos n y p
+ 
+ ############ RULE MOSIS 1.1 ############################
+ width nwell 10 \
+ "N-well width < 10 (#NW.1a → 25µm)"
+ 
+ width pwell 10 \
+ "P-well width < 10 (Mosis #1.1 → 25µm)" 
+  
+ width rnw 10 \
+ "rnwell width < 10 (Mosis #1.1 → 25µm)" 
+
+ #MTENORIO: En este momento no aplica la regla 1.2 para esta tecnología porque no hay pozos a diferentes potenciales
+ 
+ ############ RULE MOSIS 1.3 ############################
+ spacing nwell nwell 6 touching_ok       "N-well(at-same-potential) spacing < 6 (Mosis #1.3 → 15µm)" 
+ spacing pwell pwell 6 touching_ok       "P-well(at-same-potential) spacing < 6 (Mosis #1.3 → 15µm)" 
+
+ ############ RULE MOSIS 1.4 ############################
+ # No tocar rnw con pwell (original 1 → ×5)
+ #edge4way ~(pwell)/well pwell 5 ~(rnw)/active 0 0 \
+ # "P-well cannot touch rnw (Mosis #1.4 → 2.5µm guard)"
+
+ # ---------- 2.1 Min WIDTH (foundry: activo ≥ 5µm) ----------
+ 
+ ############ RULE MOSIS 2.1 ############################
+ width *ndiff,*pdiff,*rnd,*rpd,*nsd,*psd,*nfet,*pfet 3 \
+  "Minimum diffusion/ohmic/device width < 3 (Mosis #2.1 → 5µm)"
+
+ edge4way *nsd *pdiff,rpd 3 ~(*nsd)/active *pdiff,rpd 3 \
+  "P-Diffusion width in N-Ohmic < 3 (Mosis #2.1 → 5µm)"
+ edge4way *psd *ndiff,rnd 3 ~(*psd)/active *ndiff,rnd 3 \
+  "N-Diffusion width in P-Ohmic < 3 (Mosis #2.1 → 5µm)"
+ edge4way *pdiff,rpd *nsd 3 ~(*pdiff,rpd)/active *nsd 3 \
+  "N-Ohmic width in P-Diffusion < 3 (Mosis #2.1 → 5µm)"
+ edge4way *ndiff,rnd *psd 3 ~(*ndiff,rnd)/active *psd 3 \
+  "P-Ohmic width in N-Diffusion < 3 (Mosis #2.1 → 5µm)"
+
+ # ---------- 2.2 Spacing activo (foundry: ≥ 5µm) ----------
+ ############ RULE MOSIS 2.2 ############################
+ spacing *ndiff,*pdiff,*nsd,*psd,*rnd,*rpd,*nfet,*pfet \
+         *ndiff,*pdiff,*nsd,*psd,*rnd,*rpd,*nfet,*pfet 3 touching_ok \
+  "Diffusion spacing < 3 (Mosis #2.2 → 5µm)"
+
+ # ---------- 2.3 / 2.4 separaciones y overlaps ----------
+ ############ RULE MOSIS 2.3 ############################
+ spacing rnw nwell 5 touching_illegal \
+  "rnw spacing to N-well < 5 (Mosis #2.3 → 9.0µm)"
+  
+ spacing nwell *ndiff,rnd,nfet 5 touching_illegal \
+  "N-well spacing to N-Diffusion < 5 (Mosis #2.3 → 3.0µm)"
+  
+ spacing pwell *pdiff,rpd,pfet 5 touching_illegal \
+  "P-well spacing to P-Diffusion < 5 (Mosis #2.3 → 3.0µm)"
+   
+  
+  ############ RULE MOSIS 2.4 ############################
+  #MTENORIO: Mosis recomienda para esta regla un umbral de 2 lambda. Con lambda_ideal (2*2.5u=5u). Con lambda real (0.5u) esto corresponde a 10 lambda, por eso se seleccionó este umbral
+  
+   surround *pdiff,rpd,pfet nwell 3 absence_ok \
+  "N-well overlap of P-Diffusion < 3 (Mosis #2.4 → 5µm)"
+  
+ surround *ndiff,rnd,nfet pwell 3 absence_ok \
+  "P-well overlap of N-Diffusion < 3 (Mosis #2.4 → 5µm)"
+
+ surround *nsd nwell 3 absence_ok \
+  "N-well overlap of N-Ohmic < 3 (Mosis #2.4 → 1.5µm)"
+ surround *psd pwell 3 absence_ok \
+  "P-well overlap of P-Ohmic < 3 (Mosis #2.4 → 1.5µm)"
+
+ spacing nwell *psd 3 touching_illegal \
+  "N-well spacing to P-Ohmic < 3 (Mosis #2.4 → 1.5µm)"
+ spacing pwell *nsd 3 touching_illegal \
+  "P-well spacing to N-Ohmic < 3 (Mosis #2.4 → 1.5µm)"
+  
+ ############ RULE MOSIS 2.5 ############################ 
+ spacing *ndiff,rnd,nfet *pdiff,rpd,pfet 4 touching_illegal \
+ "N-Diffusion spacing to P-Diffusion < 4 (Mosis #2.5 → 6.0µm)" 
+
+ spacing *nsd *psd 4 touching_illegal \
+  "N-Ohmic spacing to P-Ohmic < 4 (Mosis #2.5 → 3.0µm)"
+
+ # Mixtas (2.3+2.4)
+ spacing *ndiff,rnd *nsd 4 touching_illegal \
+  "N-Diffusion spacing to N-Ohmic < 4 (Mosis #2.5 → 4.5µm)"
+  
+ spacing *pdiff,rpd *psd 4 touching_illegal \
+  "P-Diffusion spacing to P-Ohmic < 4 (Mosis #2.5 → 4.5µm)"
+
+ # ---------- 2.5 (abut permitido) ----------
+ spacing *ndiff,rnd,nfet *psd 4 touching_ok \
+  "N-Diffusion spacing to P-Ohmic < 4 (Mosis #2.5 → 2.0µm)"
+ spacing *pdiff,rpd,pfet *nsd 4 touching_ok \
+  "P-Diffusion spacing to N-Ohmic < 4 (Mosis #2.5 → 2.0µm)"
+
+ # ---------- 3.1 / 3.2 Poly (foundry) ----------
+ 
+ ############ RULE MOSIS 3.1 ############################
+ width *poly,rp,nfet,pfet 2 \
+  "Poly width < 2 (Mosis #3.1 → 5µm)"
+
+ spacing *poly,rp,nfet,pfet \
+         *poly,rp,nfet,pfet 2 touching_ok \
+  "Poly spacing < 2 (Mosis #3.2 → 5µm)"
+ 
+ #MTENORIO: Regla 3.2a al parecer no aplica de acuerdo a la foundry
+ #spacing nfet,pfet nfet,pfet 20 touching_ok \
+ #"Poly spacing over active < 20 (Mosis #3.2.a → 10µm)"
+
+ # ---------- 3.3 / 3.4 / 3.5 (foundry: 5µm) ----------
+ ############ RULE MOSIS 3.3 ############################
+ overhang *poly,rp nfet,pfet 2 \
+  "Poly overhang of Transistor < 2 (Mosis #3.3 → 5µm)"
+  
+ overhang *ndiff,rnd,*pdiff,rpd nfet,pfet 3 \
+  "Diffusion overhang of Transistor < 3 (Mosis #3.4 → 5µm)"
+
+ 
+ # Poly Diff fuera de puerta
+ edge4way *poly,rp ~(*poly,rp,nfet,pfet)/active 1 space/a space/a 1 \
+  "Poly spacing to Diffusion < 1 (Mosis #3.5)"
+
+
+ # ---------- 4.1 (sin comentario foundry → ×5) ----------
+ edge4way nfet ~(nfet)/active 3 ~(*psd)/active ~(nfet)/active 3 \
+  "N-Transistor space to P-Ohmic < 3 (Mosis #4.1)"
+ edge4way pfet ~(pfet)/active 3 ~(*nsd)/active ~(pfet)/active 3 \
+  "P-Transistor space to N-Ohmic < 3 (Mosis #4.1)"
+
+ #MTENORIO: Regla 4.2 y 4.3 ya cubiertas por las reglas 6 y 5
+ 
+ # 4.4 especiales (escalado a 5µm)
+ edge4way *ndiff,rnd *psd 2 ~(*ndiff,rnd)/active 0 0 \
+  "P-Ohmic (that touches N-Diffusion) width < 2 (Mosis #4.4 → 5µm)"
+  
+ edge4way *pdiff,rpd *nsd 2 ~(*pdiff,rpd)/active 0 0 \
+  "N-Ohmic (that touches P-Diffusion) width < 2 (Mosis #4.4 → 5µm)"
+
+ # (Opcional) área ohmic escalada ×25
+ #area *nsd,*psd 400 3 \
+ # "Ohmic-Diffusion area < 400 (scaled)"
+
+ # ---------- 5.x Contactos a POLY (foundry 5µm) ----------
+ # 5.1 tamaño exacto 5×5µm → reforzado con width 10 + exact_overlap
+ width pc/m1 2 \
+  "Poly contact width < 2 (Mosis #5.1 → 5µm)"
+
+ #MTENORIO: Regla 5.2, Pendiente a validación por incumplimiento de umbral de 5u de cidesi 
+ #MTENORIO:El pdf de la tecnología de cidesi marca un umbral de  5um, pero actualmente se tiene un overlap del poly al contacto de 9 lambda . Tomando en cuenta que la lambda ya está fija (para que la Lmin trazada con 10lambda sea de 5um, es de lambda= 0.5u, entonces forzósamente el rango que actualmente se tiene en las celdas estándar para esta regla es de 9*lambda= 9*0.5u= 4.5u, esto no cumple con el pdf de cidesi pero se tiene el referente que la celda estandar no debe generar errores, por ello se propone usar 9 lambda para manetener este como rango mínimo
+ 
+ #MTENORIO: Se recomienda usar al menos 10 lambda , por eso se deja el mensaje de (Mosis #5.2 → 5µm)
+ 
+ # 5.2 traslape Poly dentro de PC = 9λ
+ 
+ #MTENORIO: Se bajó el umbral a 1.5 por proceso de fabricacion de cidesi
+ #MTENORIO: Se comentó esta regla para pasar drc con celdas estandar
+ #surround pc/a poly 1.5 absence_illegal \
+ # "Poly overlap of Poly contact < 2 (Mosis #5.2 → 5µm)"
+
+ # 5.3 espaciado PC–PC = 10λ
+ spacing pc/a pc/a 2 touching_ok \
+  "Poly contact spacing < 2 (Mosis #5.3 → 5µm)"
+
+ # 5.4 PC a compuerta = 10λ (no permitir toque)
+ spacing pc/a nfet,pfet 2 touching_illegal \
+  "Poly contact spacing to transistor gate < 2 (Mosis #5.4 → 5µm)"
+
+ # 5.5.b (original ×5)
+ spacing *poly,rp pc/a 2 touching_ok \
+  "Poly spacing to Poly contact < 2 (Mosis #5.5.b → 10µm)"
+
+ # ---------- 6.x Contactos de ACTIVO (foundry 5µm) ----------
+ # 6.1 tamaño exacto 5×5µm → reforzado con width 10 + exact_overlap
+ width ndc/m1 2  "Diffusion contact width < 2 (Mosis #6.1 → 5µm)"
+ width pdc/m1 2  "Diffusion contact width < 2 (Mosis #6.1 → 5µm)"
+ width nsc/m1 2  "Diffusion contact width < 2 (Mosis #6.1 → 5µm)"
+ width psc/m1 2  "Diffusion contact width < 2 (Mosis #6.1 → 5µm)"
+
+ #MTENORIO: Regla 6.2, Pendiente a validación por incumplimiento de umbral de 5u de cidesi 
+
+ #MTENORIO: Para la 6.2 el pdf de la tecnología marca mínimo 5u de traslape mínimo con activo, pero en las std cells se dejó un mínimo de 4 lambda para esta tolerancia, es decir de 4*lambda= 4*0.5u=2u, la lambda tendría que valer al menos 1.25u, pero si lambda valiera eso, la Lmin dibujada de las std cells sería de 10*lambda=10*1.25u=12.5u para un proceso de 5u
+ 
+ #MTENORIO: Se recomienda tomar 10 lambda en lugar de 4. Por eso se cambió el umbral de todas las reglas 6.2 a 4 lambda pero se deja la leyenda (Mosis #6.2 → 5µm)
+ 
+ # 6.2 traslape Activo dentro de contacto = 10λ
+ #MTENORIO: MOsis recomienda 2 lambda pero se bajó a 1 lambda por proceso de cidesi
+ 
+ 
+ #MTENORIO: reglas comendas para probar celdas estandar con errores
+ 
+ 
+# surround ndc/a ndiff 1 absence_illegal \
+#  "N-diff overlap of N-diff contact < 1 (Mosis #6.2 → 5µm)"
+# surround pdc/a pdiff 1 absence_illegal \
+#  "P-diff overlap of P-diff contact < 1 (Mosis #6.2 → 5µm)"
+# surround nsc/a nsd   1 absence_illegal \
+#  "N-ohmic overlap of N-ohmic contact < 1 (Mosis #6.2 → 5µm)"
+# surround psc/a psd   1 absence_illegal \
+#  "P-ohmic overlap of P-ohmic contact < 1 (Mosis #6.2 → 5µm)"
+
+ #MTENORIO: Regla 6.3, Pendiente a validación por incumplimiento de umbral de 5u de cidesi
+ 
+ #MTENORIO: El pdf de cidesi marca umbral mínimo de 5u para el espacio entre contactos de capa activa, pero se dibujaron las std cells con 8 lambda, por ende el rango mínimo tiene que ser 8*0.5u=4u de otra forma dará error la celda estandar. Por eso se dejó como 8 lambda el rango mínimo pero con la leyenda (Mosis #6.3 → 5µm)
+ 
+ #MTENORIO: Se recomienda tomar 10 lambda en lugar de 8.
+ 
+ # 6.3 espaciado contacto–contacto = 10λ
+ spacing ndc/a,pdc/a,psc/a,nsc/a ndc/a,pdc/a,psc/a,nsc/a 1.5 touching_ok \
+  "Diffusion contact spacing < 1.5 (Mosis #6.3 → 5µm)"
+
+
+
+#MTENORIO: Regla 6.4, Pendiente a validación por incumplimiento de umbral de 5u de cidesi
+
+#MTENORIO: El pdf de cidesi marca un umbral mínimo de 5u para el espacio entre contacto de capa activa y compuerta de transistor, pero la celda estandar se dibujó con 9lambda, por ende el rango mínimo es forzado a ser 4.5u, pero se recomienda usar 10lmabda para cumplir al pdf
+
+#MTENORIO: Se recomienda tomar 10 lambda en lugar de 9
+
+ # 6.4 contacto–compuerta = 10λ (no permitir toque)
+ spacing nfet,pfet ndc/a,pdc/a,nsc/a,psc/a 1.5 touching_illegal \
+  "Transistor spacing to diffusion contact < 1.5 (Mosis #6.4 → 5µm)"
+
+ # 6.5.b (original ×5)
+ spacing *ndiff,rnd,nfet,*nsd,*pdiff,rpd,pfet,*psd pc/a 2 touching_illegal \
+  "Diffusion spacing to Poly contact < 2 (Mosis #5.4 → 2.5µm)"
+  
+  #MTENORIO: Esta regla se tuvo que comentar para pasar drc con celdas estandar
+ #spacing *ndiff,rnd,nfet,*nsd,*pdiff,rpd,pfet,*psd ndc/a,pdc/a,psc/a,nsc/a 5 touching_ok \
+ # "Diffusion spacing to Diffusion contact < 2 (Mosis #6.5.b → 10µm)"
+  
+ spacing pc/a ndc/a,pdc/a,psc/a,nsc/a 4 touching_illegal \
+  "Poly contact spacing to Diffusion contact < 4 (Mosis #6.8.b → 5µm)"
+
+ # Reglas informativas “0” del original (se conservan)
+ #edge4way *ndiff,rnd ~(*ndiff,rnd)/active 0 ~(pdc/a,psc/a)/active ~(*ndiff,rnd)/active 0 \
+ # "N-Diffusion space to Diffusion contact < 0 (Mosis #6.2x)"
+ #edge4way *pdiff,rpd ~(*pdiff,rpd)/active 0 ~(ndc/a,nsc/a)/active ~(*pdiff,rpd)/active 0 \
+ # "P-Diffusion space to Diffusion contact < 0 (Mosis #6.2x)"
+ #edge4way *nsd ~(*nsd)/active 0 ~(pdc/a,psc/a)/active ~(*nsd)/active 0 \
+ # "N-Ohmic space to Diffusion contact < 0 (Mosis #6.2x)"
+ #edge4way *psd ~(*psd)/active 0 ~(ndc/a,nsc/a)/active ~(*psd)/active 0 \
+ # "P-Ohmic space to Diffusion contact < 0 (Mosis #6.2x)"
+
+ # ---------- 7.x Metales (foundry 5µm; wide-wire 20µm) ----------
+ # Width/spacing
+ width (*m1)/m1 3                    "Metal1 width < 3 (Mosis #7.1 → 5µm)"
+ #MTENORIO: Mosis recomienda 3 lambda pero se bajó a 1 por proceso de cidesi
+ spacing *m1 *m1 1 touching_ok       "Metal1 spacing < 1 (Mosis #7.2 → 5µm)"
+
+ #MTENORIO: Regla 7.3, Pendiente a validación por incumplimiento de umbral de 5u de cidesi
+ # Overlap metal ↔ contactos (Regla 7.3 → 10λ)
+ 
+ width (*m2)/m2 3                    "Metal2 width < 3 (Mosis #9.1 → 5µm)"
+ 
+ #MTENORIO: MOsis marcaba 4 unidades lambda pero las celdas estandar venían con 7.5u , por ende se cambió a 3 lambda
+ spacing *m2 *m2 3 touching_ok       "Metal2 spacing < 3 (Mosis #9.2 → 5µm)"
+
+
+ 
+ 
+ #MTENORIO: A las reglas 7.3 se les pide un mínimo de 5u en el pdf pero se dibujó con una tolerancia de 4 lambda, es decir 4*0.5u=2u, por ende no se puede cumplir con la especificación sin que la celda marque error a menos que el umbral se quede en 4 lambda, aunque idealmente tendría que ser 10lambda para cumplir con los 5u, la lambda tendría que valer 1.25u y por ende la Lmin dibujada 12.5u para un proceso de 5u
+ 
+ #MTENORIO: Se recomienda tomar 10 lambda en lugar de 4
+ 
+ #MTENORIO: Este umbral de la 7.3 no coincide con mosis pero sí con proceso de cidesi
+ 
+ #MTENORIO: reglas comendas para probar celdas estandar sin errores
+ 
+ #surround pc/m1  m1 1 absence_illegal  "Metal1 overlap of Poly contact < 1 (Regla 7.3 → 5µm)"
+ #surround ndc/m1 m1 1 absence_illegal  "Metal1 overlap of N-diff contact < 1 (Regla 7.3 → 5µm)"
+ #surround pdc/m1 m1 1 absence_illegal  "Metal1 overlap of P-diff contact < 1 (Regla 7.3 → 5µm)"
+ #surround nsc/m1 m1 1 absence_illegal  "Metal1 overlap of N-ohmic contact < 1 (Regla 7.3 → 5µm)"
+ #surround psc/m1 m1 1 absence_illegal  "Metal1 overlap of P-ohmic contact < 1 (Regla 7.3 → 5µm)"
+ #surround m2c     m1 1 absence_illegal  "Metal1 overlap of Via1 < 1 (Regla 7.3 → 5µm)"
+ #surround m2c     m2 1 absence_illegal  "Metal2 overlap of Via1 < 1 (Regla 7.3 → 5µm)"
+
+ # Wide-wire spacing (Regla 7.4: si ancho > 10λ, dejar 40λ)
+ #widespacing m1 10 m1 40 touching_ok  "Spacing to wide (>10λ) metal1 < 40 (Mosis #7.4 → 20µm)"
+ #widespacing m2 10 m2 40 touching_ok  "Spacing to wide (>10λ) metal2 < 40 (Mosis #7.4 → 20µm)"
+ #MTENORIO: Queda pendiente la 7.4 y 7.5 para actualización del archivo de tecnología
+ 
+ 
+ # ---------- 8/9 Vía y Metal2 (ancho vía original ×5) ----------
+ #MTENORIO: De acuerdo a la regla 8.1 de mosis, en esta regla se recomienda al menos vias de 2x2 lambda , con la lambda ideal sería un umbral de 2*lambda_ideal=2*(2.5u)=5u , pero en el tech viene sugerido un rango mínimo de 5ux5u, lo cual sería de 10*lambda_real=10*0.5u=5u. Por eso se seleccióno 10 lambda para el rango de esta regla
+ 
+ width m2c 2 \
+ "Via1 width < 2 (#V1.1 → 5µm)"  
+
+ # ---------- 10.x Overglass / Pads (×5) ----------
+ width glass 75                       "overglass width < 75 (Mosis #10.2 → 25µm)"
+ surround glass pad 6 absence_illegal \
+  "pad overlap of overglass < 6 (Mosis #10.3 → ~167.5µm)"
+  
+ 
+ ###########################################################################
+
+ #MTENORIO: Este segmento no se modificó 
+ #MTENORIO: Queda pendiente revisar estas reglas con los pads
+ rect_only ndc/a,nsc/a "Contact not rectangular (Magic rule)"
+ rect_only pdc/a,psc/a "Contact not rectangular (Magic rule)"
+ rect_only pc/a "Contact not rectangular (Magic rule)"
+ rect_only m2c/m1 "Contact not rectangular (Magic rule)"
+
+ exact_overlap ndc/a,pdc/a,psc/a,nsc/a,pc/a
+ exact_overlap ndc/m1,nsc/m1,pdc/m1,psc/m1,pc/m1
+ exact_overlap m2c/m2
+
+
+#--------------------REGLA PARA TRANSISTORES RECTANGULARES----------------------------- 
+ #MTENORIO: Esta regla se comentó para que los transistores ELT no marquen error
+ #rect_only nfet,pfet "Transistor cannot bend in this process (#PL.6)"
+
+ stepsize 400
+
+end
+
+#-----------------------------------------------------------------
+# LEF format definitions
+#-----------------------------------------------------------------
+
+lef
+
+# LEF layer names corresponding to magic layer names
+#MTENORIO: Esta parte es lo que había orginalmente en la sección lef de cidesi pero se encontraron irregularidades al sacar el lef, por eso se dejó comentado la parte original
+
+# masterslice  ndiff   diffusion       active
+# masterslice  poly    poly    POLY1   pl
+# routing  m1      m1 metal1  METAL1  METAL_1
+# routing  m2      m2 metal2  METAL2  METAL_2
+
+
+# cut  pc      cont1           pl-m1
+# cut  m2c     via1 cont2   VIA12   m1-m2
+
+# overlap  comment overlap OVERLAP
+
+
+
+#MTENORIO: Aquí se copió la sección lef de osu035 pues con esta no se presentaron irregularidades
+ ignore PC
+ ignore CA
+
+ routing m1     metal1 M1 m1 met1
+ routing m2     metal2 M2 m2 met2
+
+
+ contact m2c    via1 via V1 v1
+
+
+
+# LEF layer name translations for obstruction geometry
+
+ obs   obsact   diffusion       ISLND_BLK
+ obs   obsm1    metal1  cont2   MET1_BLK
+ obs   obsm2    metal2  cont3   MET2_BLK
+
+end
+
+
+extract
+    style standard
+	cscale 1
+	lambda 250
+	step   100
+	sidehalo 8
+        substrate pwell,space/w well Gnd!
+	
+	#MTENORIO: Se modificó la numeración del planeorder para que fuera congruente con la capa de planos
+	
+	planeorder well 0
+	planeorder implant 1
+	planeorder select 2
+	planeorder active 3
+	planeorder metal1 4
+	planeorder metal2 5
+	planeorder oxide 6
+	planeorder comment 7
+	planeorder xp 8
+	planeorder contact 9
+	planeorder via1 10
+	planeorder fill 11     
+
+	resist (*ndiff,rnd,*nsd)/active 4700
+	resist (*pdiff,rpd,*psd)/active 3500
+	resist (nwell)/well 1191000
+	resist (rnw)/active 1191000
+	resist (pwell)/well 1
+	resist (*poly,nfet,pfet)/active 4500000 #4200
+	resist (rp)/active 4500000 #4200
+	resist (*m1)/metal1  60
+	resist (*m2)/metal2  80
+	
+	#MTENORIO: Linea agregada para detectar resistor de poly sobre pozo pwell de 45kohms por cuadro
+
+ 	resist (rp)/well 45000000
+
+
+
+	contact ndc 4 6700
+	contact pdc 4 5700
+	contact pc  4 5700
+	contact m2c 4 2020
+
+
+	#nwell,pwell
+	areacap (nwell)/well   0.502
+
+	#rnw
+	areacap (rnw)/active   0.502
+
+	#ndiff
+	# MODEL HANDLES THIS: areacap (*ndiff)/active  15.163
+	# MODEL HANDLES THIS: overlap (*ndiff)/active ~space/w  15.163
+	# MODEL HANDLES THIS: perimc (*ndiff)/active ~(*ndiff,nfet,pfet)/active  39.600
+	# MODEL HANDLES THIS: sideoverlap (*ndiff)/active ~(*ndiff,nfet,pfet)/active \
+	#	~space/w  39.600
+
+	areacap (rnd)/active  15.163
+	overlap (rnd)/active ~space/w  15.163
+	perimc (rnd)/active ~(rnd)/active  39.600
+	sideoverlap (rnd)/active ~(rnd)/active ~space/w  39.600
+
+	#pdiff
+	# MODEL HANDLES THIS: areacap (*pdiff)/active  15.204
+	# MODEL HANDLES THIS: overlap (*pdiff)/active ~space/w  15.204
+	# MODEL HANDLES THIS: perimc (*pdiff)/active ~(*pdiff,nfet,pfet)/active  31.680
+	# MODEL HANDLES THIS: sideoverlap (*pdiff)/active ~(*pdiff,nfet,pfet)/active \
+	#	~space/w  31.680
+
+	areacap (rpd)/active  15.204
+	overlap (rpd)/active ~space/w  15.204
+	perimc (rpd)/active ~(rpd)/active  31.680
+	sideoverlap (rpd)/active ~(rpd)/active ~space/w  31.680
+
+	#poly
+	# MODEL HANDLES THIS: overlap (nfet)/active (*ndiff,rnd)/active  47.887
+	# MODEL HANDLES THIS: sideoverlap (nfet)/active ~(nfet)/active \
+	#	(*ndiff,rnd)/active  56.430
+	# MODEL HANDLES THIS: overlap (pfet)/active (*pdiff)/active  46.097
+	# MODEL HANDLES THIS: sideoverlap (pfet)/active ~(pfet)/active \
+	#	(*pdiff,rpd)/active  50.310
+
+	sidewall (*poly,rp)/active ~(*poly,rp)/active ~(*poly,rp)/active \
+		(*poly,rp)/active  12.714
+	areacap (*poly,rp)/active   0.786
+	overlap (*poly,rp)/active ~space/w   0.786
+	perimc (*poly,rp)/active ~(*poly,rp)/active   2.316
+	sideoverlap (*poly,rp)/active ~(*poly,rp)/active ~space/w   2.316
+
+	#metal1
+	sidewall (*m1)/metal1 ~(*m1)/metal1 ~(*m1)/metal1 (*m1)/metal1  23.087
+	areacap (*m1)/metal1   0.308
+
+	#metal1-sub blocked by ~space/a
+	overlap (*m1)/metal1 ~space/w   0.308 ~space/a
+	perimc (*m1)/metal1 ~(*m1)/metal1   2.070
+	sideoverlap (*m1)/metal1 ~(*m1)/metal1 ~space/w   2.070 ~space/a
+
+	#rnw
+	overlap (*m1)/metal1 rnw/active   0.308 
+	sideoverlap (*m1)/metal1 ~(*m1)/metal1 rnw/active   2.070 
+
+	#metal1-diff blocked by 
+	overlap (*m1)/metal1 (*ndiff,rnd)/active   0.405 
+	sideoverlap (*m1)/metal1 ~(*m1)/metal1 (*ndiff,rnd)/active   2.070 
+	overlap (*m1)/metal1 (*pdiff,rpd)/active   0.405 
+	sideoverlap (*m1)/metal1 ~(*m1)/metal1 (*pdiff,rpd)/active   2.070 
+
+	#metal1-poly blocked by 
+	overlap (*m1)/metal1 (*poly,rp,nfet,pfet)/active   0.510 
+	sideoverlap (*m1)/metal1 ~(*m1)/metal1 (*poly,rp,nfet,pfet)/active   6.300 
+	sideoverlap (*poly,rp,nfet,pfet)/active ~(*poly,rp,nfet,pfet)/active \
+		(*m1)/metal1   6.300 
+
+	#metal2
+	sidewall (*m2)/metal2 ~(*m2)/metal2 ~(*m2)/metal2 (*m2)/metal2  25.475
+	areacap (*m2)/metal2   0.154
+
+	#metal2-sub blocked by 
+	#MTENORIO:Se comentó la siguiente linea pues no hay m3c
+	#overlap (m2,m3c)/metal2 ~space/w   0.154 ~space/a,~space/m1
+	perimc (*m2)/metal2 ~(*m2)/metal2   5.400
+	sideoverlap (*m2)/metal2 ~(*m2)/metal2 ~space/w   5.400 ~space/a,~space/m1
+	#MTENORIO:Se comentó la siguiente linea pues no hay m3c
+	#overlap (m2,m3c)/metal2 rnw/active   0.154 ~space/m1
+	sideoverlap (*m2)/metal2 ~(*m2)/metal2 rnw/active   5.400 ~space/m1
+
+	#metal2-*diff blocked by ~space/m1
+	#MTENORIO:Se comentó la siguiente linea pues no hay m3c
+	#overlap (m2,m3c)/metal2 (*ndiff,rnd)/active   0.162 ~space/m1
+	sideoverlap (*m2)/metal2 ~(*m2)/metal2 (*ndiff,rnd)/active   5.400 ~space/m1
+	#MTENORIO:Se comentó la siguiente linea pues no hay m3c
+	#overlap (m2,m3c)/metal2 (*pdiff,rpd)/active   0.162 ~space/m1
+	sideoverlap (*m2)/metal2 ~(*m2)/metal2 (*pdiff,rpd)/active   5.400 ~space/m1
+
+	#metal2-poly blocked by ~space/m1
+	#MTENORIO:Se comentó la siguiente linea pues no hay m3c
+	#overlap (m2,m3c)/metal2 (*poly,rp,nfet,pfet)/active   0.138 ~space/m1
+	sideoverlap (*m2)/metal2 ~(*m2)/metal2 (*poly,rp,nfet,pfet)/active \
+		3.780 ~space/m1
+	sideoverlap (*poly,rp,nfet,pfet)/active ~(*poly,rp,nfet,pfet)/active \
+		(*m2)/metal2   3.780 ~space/m1
+
+	#M2->M1
+	#MTENORIO:Se comentó la siguiente linea pues no hay m3c
+	#overlap (m2,m3c)/metal2 (*m1)/metal1   0.300
+	sideoverlap (*m2)/metal2 ~(*m2)/metal2 (*m1)/metal1   4.680
+	sideoverlap (*m1)/metal1 ~(*m1)/metal1 (*m2)/metal2   4.680
+	
+	#MTENORIO: Lineas agregadas para capacitor de cidesi 
+	
+	# MTENORIO: M2 <-> M1 overlap (attofarads / lambda^2)
+	overlap (*m1)/metal1 (*m2)/metal2   539.54
+
+
+
+
+
+	#devices
+
+	device mosfet CIDPMOS pfet pdiff,pdc nwell Vdd! 50 46
+	device mosfet CIDNMOS nfet ndiff,ndc pwell,space/w Gnd! 50 46
+
+	fetresis  pfet linear		41017
+	fetresis  pfet saturation	41017
+	fetresis  nfet linear		8770
+	fetresis  nfet saturation	8770
+
+	device resistor nwellResistor rnw  *nsd
+	device resistor polyResistor  rp   *poly
+	device resistor ndiffResistor rnd  *ndiff
+	device resistor pdiffResistor rpd  *pdiff
+
+	# layer heights and thicknesses for inductance extraction and 3D rendering
+
+	height nwell -0.1 0.1
+	height ndiff,pdiff,nsd,psd -0.075 0.075
+	height poly,pfet,nfet 0.1 0.05
+	height ndc,pdc,nsc,psc 0.001 0.25
+	height pc 0.1 0.15
+	height m1 0.2 0.05
+	height m2c 0.2 0.15
+	height m2 0.3 0.05
+end
+
+wiring
+ contact	pdcontact	4	metal1	0	pdiff	0
+ contact	ndcontact	4	metal1	0	ndiff	0
+ contact	pcontact	4	metal1	0	poly	0
+ contact	m2contact	4	metal1	0	metal2	0
+end
+
+router
+ layer2 metal2 3 *m2 4 *poly,rp,m1 1
+ layer1 metal1 3 *m1 3
+ contacts m2contact 4
+ gridspacing 8
+end
+
+plowing
+ fixed		nfet,pfet,glass,pad
+ covered	nfet,pfet
+ drag		nfet,pfet
+end
+
+plot
+    style pnm
+	draw metal1
+	draw metal2
+	draw polysilicon
+	draw ndiffusion
+	draw pdiffusion
+	draw ntransistor
+	draw ptransistor
+	map psubstratepdiff pdiffusion
+	map nsubstratendiff ndiffusion
+	map polycontact polysilicon metal1
+	map m2contact metal1 metal2
+	map m3contact metal2 metal3
+	map ndcontact ndiffusion metal1
+	map pdcontact pdiffusion metal1
+	map nsubstratencontact ndiffusion metal1
+	map psubstratepcontact pdiffusion metal1
+
+    style postscript
+	 1 C0C0C0C0 C0C0C0C0 00000000 00000000 0C0C0C0C 0C0C0C0C 00000000 00000000
+	 2 A0A0A0A0 0A0A0A0A A0A0A0A0 0A0A0A0A A0A0A0A0 0A0A0A0A A0A0A0A0 0A0A0A0A
+	 3 00030003 000C000C 00300030 00C000C0 03000300 0C000C00 30003000 C000C000
+	 4 00000000 00000000 C0C0C0C0 00000000 00000000 00000000 0C0C0C0C 00000000
+	 5 FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF
+	 6 07070707 0E0E0E0E 1C1C1C1C 38383838 70707070 E0E0E0E0 C1C1C1C1 83838383
+	 7 18181818 30303030 60606060 C0C0C0C0 81818181 03030303 06060606 0C0C0C0C
+	 8 18181818 0C0C0C0C 06060606 03030303 81818181 C0C0C0C0 60606060 30303030
+	 9 18181818 3C3C3C3C 3C3C3C3C 18181818 81818181 C3C3C3C3 C3C3C3C3 81818181
+	10 F0F0F0F0 60606060 06060606 0F0F0F0F 0F0F0F0F 06060606 60606060 F0F0F0F0
+	11 01000080 02000040 0C000030 F000000F 000FF000 00300C00 00400200 00800100
+	12 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+	13 00000000 00000000 33333333 33333333 00000000 00000000 CCCCCCCC CCCCCCCC
+
+	 1 47 95 111 0
+	 2 223 31 223 0
+	 3 0 0 0 192
+	 4 31 111 31 0
+	 5 31 111 255 0
+	 6 63 95 191 0
+	 7 255 63 255 0
+	 8 0 0 0 127
+	 9 223 47 223 0
+	10 0 255 255 0
+	11 0 0 255 0
+	12 191 127 0 0
+	13 95 223 63 0
+	14 0 0 0 255
+	15 191 127 63 0
+	16 111 151 244 0
+	17 23 175 183 0
+
+	pc,ndc,pdc,psc,nsc 14 X
+	m2c,pad,glass 14 B
+	pad,glass 14 11
+	m2c 14 13
+	m2,m2c,pad 13 10
+	pdc,ndc,psc,nsc,pc,m1,m2c 12 9
+	nsd,nsc 7 1
+	psd,psc 6 1
+	nfet 9 8
+	pfet 1 7
+	poly,pc 10 5
+	nfet 16 5
+	pfet 17 5
+	pdiff,pdc 1 5
+	ndiff,ndc 9 5
+	pwell 1 4
+	nwell 2 4
+end

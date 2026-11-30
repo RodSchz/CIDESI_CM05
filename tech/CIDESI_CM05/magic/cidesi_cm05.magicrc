@@ -1,0 +1,11 @@
+path sys +/usr/local/share/qflow/tech/cidesi_cm05
+tech load CIDESI_CM05_v2 -noprompt
+scalegrid 1 4
+set GND gnd
+set VDD vdd
+
+drc euclidean on
+drc on
+
+addpath digital
+
